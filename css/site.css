@@ -1,10 +1,12 @@
 :root{--ink:#1a1716;--sub:#6b6562;--line:#d9d5d2;--bg:#fff;--serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--en:"EB Garamond","Zen Old Mincho",serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{font:400 16px/2 var(--serif);color:var(--ink);background:var(--bg);letter-spacing:.06em;font-feature-settings:"palt";overflow-wrap:anywhere;line-break:strict}
+body{font:400 16px/2 var(--serif);color:var(--ink);background:var(--bg);letter-spacing:.06em;font-feature-settings:"palt";overflow-wrap:anywhere;word-break:keep-all;line-break:strict}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
-ul,ol{list-style:none}h1,h2,h3{font-weight:400;line-height:1.6;text-wrap:balance;word-break:auto-phrase}
+ul,ol{list-style:none}h1,h2,h3{font-weight:400;line-height:1.6;text-wrap:balance}
+/* 改行：言葉のまとまり（wbr）でだけ折り返す。ja-end は最終行に残すまとまり */
+p,li,dd,td,figcaption,summary{text-wrap:pretty}.cta p{text-wrap:balance}ja-end{display:inline-block;text-decoration:inherit;text-indent:0}
 address{font-style:normal}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 [lang=en]{font-family:var(--en);letter-spacing:.14em}
@@ -89,6 +91,8 @@ figure{overflow:hidden}.acts figure{aspect-ratio:3/4;background:#f6f5f4}.acts fi
 .acts,.grid4{grid-template-columns:1fr 1fr}.foot-in{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){#fo{gap:16px;align-items:flex-start}#fo img{width:84px;height:100px}.picker{padding:22px}body{font-size:16px;line-height:1.95;letter-spacing:.04em}.hero img{height:auto;width:100%;left:0;transform:none}
 .greet,.split,.split.rev,.cols,.a-hero,.a-pics,.post-b,.formsec,.foot-in,.movies.two{grid-template-columns:minmax(0,1fr)}.cards,.movies,.frogs{grid-template-columns:minmax(0,1fr)}.frogs li{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}.frogs img{height:auto;max-height:110px;width:auto;max-width:92px}.frogs h3{text-align:left}
-.acts{gap:28px 16px}.acts h3 span{font-size:24px}.hd{flex-wrap:wrap;gap:2px 14px}.titles{columns:1}.duo{grid-template-columns:1fr}.duo img,.duo img+img{aspect-ratio:3/2}.tl>div{grid-template-columns:86px 1fr;gap:14px}.kigaku{padding:18px 48px;font-size:16px}.kigaku span{font-size:36px}.side{opacity:.7}.phead .en{padding-right:44px}
+.acts{gap:28px 16px}.acts p{font-size:14px;letter-spacing:0}.acts h3 span{font-size:24px}.hd{flex-wrap:wrap;gap:2px 14px}.titles{columns:1}.duo{grid-template-columns:1fr}.duo img,.duo img+img{aspect-ratio:3/2}.tl>div{grid-template-columns:86px 1fr;gap:14px}.kigaku{padding:18px 48px;font-size:16px}.kigaku span{font-size:36px}.side{opacity:.7}.phead .en{padding-right:44px}
 .split>.stack{order:2}.gal{flex-wrap:wrap}.gal img{flex:1 1 45%;height:150px}.pn{gap:16px}.foot nav a{padding:5px 0}
 table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:12px 0}td,td:nth-child(2){border:0;padding:1px 0;width:auto}td:nth-child(3)::before{content:"演題　";color:var(--sub);font-size:13px}td:nth-child(4)::before{content:"参加者　";color:var(--sub);font-size:13px}}
+
+@media(max-width:345px){.logo .l1{font-size:18px}.logo .l2{font-size:16px}.head{padding-inline:14px;gap:12px}}

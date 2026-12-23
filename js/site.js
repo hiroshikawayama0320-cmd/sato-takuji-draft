@@ -14,7 +14,7 @@ $('.tabs button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});
 $('.yr').forEach(function(y){var n=0;$('.card',y).forEach(function(c){c.hidden=!!x.dataset.f&&c.dataset.cat!==x.dataset.f;if(!c.hidden)n++;c.classList.add('in')});y.hidden=!n})})});
 // 生まれ年からカエルを表示（早見表の並びは9年周期。1937年が火カエル）
 var y=d.getElementById('fy');if(y){var s=d.getElementById('fs'),o=d.getElementById('fo'),N=['hi','yama','oasis','ten','chikyu','kaze','kaminari','tani','mizu'];
-var f=function(){var v=+y.value-(s.checked?1:0),l=d.getElementById(N[(v-1937)%9]);o.innerHTML='';o.appendChild(l.querySelector('img').cloneNode());var p=d.createElement('div'),h=d.createElement('b');h.textContent=l.dataset.name;p.appendChild(h);p.appendChild(d.createTextNode(l.querySelector('p').textContent));o.appendChild(p)};
+var f=function(){var v=+y.value-(s.checked?1:0),l=d.getElementById(N[(v-1937)%9]);o.innerHTML='';o.appendChild(l.querySelector('img').cloneNode());var p=d.createElement('div'),h=d.createElement('b');h.textContent=l.dataset.name;p.appendChild(h);var q=d.createElement('p');q.innerHTML=l.querySelector('p').innerHTML;p.appendChild(q);o.appendChild(p)};
 y.addEventListener('change',f);s.addEventListener('change',f);d.getElementById('picker').addEventListener('submit',function(e){e.preventDefault()});f()}
 }
 // 仮ページ用：1つのHTMLの中でページを切り替える
