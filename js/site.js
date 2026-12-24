@@ -31,7 +31,7 @@ var f=document.getElementById('form_submit_button');
 if(f)f.addEventListener('click',function(){if(!document.getElementById('pv'))f.insertAdjacentHTML('afterend','<p id="pv" class="note">デザイン案のため、送信されません。</p>')});
 [].forEach.call(app.querySelectorAll('[data-p]'),photo);
 initPage();
-var y=document.getElementById('fy');if(y)Promise.all(Object.values(packs)).then(function(){y.dispatchEvent(new Event('change'))});
+var y=document.getElementById('fy');if(y)Promise.all(Object.values(packs)).then(function(){y.dispatchEvent(new Event('change',{bubbles:true}))});fitLines();
 var t=to&&document.getElementById(to);to='';if(t)t.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',go);go();
 })();
