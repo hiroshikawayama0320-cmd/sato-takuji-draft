@@ -102,3 +102,6 @@ table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid va
 .lb-m{text-align:left!important}
 @media(max-width:760px){.pn{font-size:14px}.pn a{letter-spacing:0}}
 @media(max-width:359px){.pn{grid-template-columns:minmax(0,1fr)}.big small{font-size:21px}.ck{font-size:14px;letter-spacing:0}.acts p{font-size:13px}}
+.phead .en,.hd span,.menu em{overflow-wrap:normal}.menu em{white-space:nowrap}
+@media(max-width:760px){.phead .en{font-size:clamp(30px,9.2vw,38px);letter-spacing:.06em}.box{padding:24px 18px}.box p{font-size:14px;letter-spacing:.02em}}
+@media(max-width:359px){.hd span{letter-spacing:.06em}}
